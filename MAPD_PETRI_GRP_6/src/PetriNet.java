@@ -104,6 +104,7 @@ public class PetriNet {
     }
 
     public static void main(String[] args){
+
         /*
          * A first very simple net with 2 places, 2 arcs and a transition
          *
@@ -183,7 +184,6 @@ public class PetriNet {
         System.out.println("Nombre de jetons dans p4 avant tirage : " + p4.getTokens());
         System.out.println("Nombre de jetons dans p5 avant tirage : " + p5.getTokens());
         System.out.println("Nombre de jetons dans p6 avant tirage : " + p6.getTokens());
-
 
         /*
          * We test if we can fire t1, if it is possible, we fire it
