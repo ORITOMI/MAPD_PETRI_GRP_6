@@ -2,6 +2,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PetriNet {
+
+    //TODO : Change class diagram with the definition used in this code
+
     public List<Place> places;
     public List<Transition> transitions;
     public List<Arc> arcs;
