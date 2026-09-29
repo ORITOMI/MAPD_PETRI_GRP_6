@@ -4,6 +4,7 @@ import java.util.List;
 public class PetriNet {
 
     //TODO : Change class diagram with the definition used in this code
+    //TODO : Implements error handling with messages and think about all the use cases
 
     public List<Place> places;
     public List<Transition> transitions;
@@ -199,5 +200,16 @@ public class PetriNet {
         System.out.println("Nombre de jetons dans p4 après tirage : " + p4.getTokens());
         System.out.println("Nombre de jetons dans p5 après tirage : " + p5.getTokens());
         System.out.println("Nombre de jetons dans p6 après tirage : " + p6.getTokens());
+
+        /*
+         * We check that t2 is no longer firable
+         */
+
+        if (t2.isFirable()){
+            System.out.println("La transition t2 est tirable, feu !");
+            t2.fire();
+        } else {
+            System.out.println("La transition t2 n'est pas tirable. Rien ne se passe");
+        }
     }
 }
