@@ -73,7 +73,14 @@ public class PetriNet {
      * @return a list of the incoming arcs
      */
     public List<Arc> getIncomingArcs(Transition t){
-        return new ArrayList<Arc>();
+        List<Arc> results = new ArrayList<Arc>();
+
+        for (Arc arc : this.arcs) {
+            if (arc.getDestination().equals(t)) {
+                results.add(arc);
+            }
+        }
+        return results;
     }
 
     /**
@@ -82,7 +89,14 @@ public class PetriNet {
      * @return a list of the outcomings arcs
      */
     public List<Arc> getOutgoingArcs(Transition t){
-        return new ArrayList<Arc>();
+        List<Arc> results = new ArrayList<Arc>();
+
+        for (Arc arc : this.arcs) {
+            if (arc.getSource().equals(t)) {
+                results.add(arc);
+            }
+        }
+        return results;
     }
 
     public static void main(String[] args){
@@ -90,7 +104,7 @@ public class PetriNet {
 
         Place p1 = new Place(3);
         Place p2 = new Place(0);
-        Transition t1 = new Transition();
+        Transition t1 = new Transition(petrinet);
         Arc a1 = new Arc(3, p1, t1);
         Arc a2 = new Arc(3, t1, p2);
 
@@ -100,8 +114,21 @@ public class PetriNet {
         petrinet.addArc(a1);
         petrinet.addArc(a2);
 
-        /*
+        System.out.println("Nombre de jetons dans p1 avant tirage : " + p1.getTokens());
+        System.out.println("Nombre de jetons dans p2 avant tirage : " + p2.getTokens());
+
+        /*       Configuration initiale :
          *      3*  --3-->  ||  --3-->  *0
          */
+
+        if (t1.isFirable()){
+            System.out.println("La transition t1 est tirable, feu !");
+            t1.fire();
+        } else {
+            System.out.println("La transition t1 n'est pas tirable. Rien ne se passe");
+        }
+
+        System.out.println("Nombre de jetons dans p1 après tirage : " + p1.getTokens());
+        System.out.println("Nombre de jetons dans p2 après tirage : " + p2.getTokens());
     }
 }

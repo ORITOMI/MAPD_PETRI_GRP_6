@@ -51,4 +51,9 @@ public class Arc {
     public Node getDestination(){
         return this.destination;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
