@@ -1,0 +1,54 @@
+public class Arc {
+    private int weight;
+    private Node source;
+    private Node destination;
+
+    /**
+     * Constructs an arc with weight, a source and a destination
+     *
+     * @param w the weight of the arc
+     * @param s the source of the arc (a Node)
+     * @param d the destination of the arc (a Node)
+     */
+    public Arc(int w, Node s, Node d){
+        this.weight = w;
+        this.source = s;
+        this.destination = d;
+    }
+
+    /**
+     * A method to change the weight of an existing arc
+     *
+     * @param newWeight the new weight of the given arc
+     */
+    public void changeWeight(int newWeight){
+        this.weight = newWeight;
+    }
+
+    /**
+     * A method to get the weight of an existing arc
+     *
+     * @return the weight of the arc
+     */
+    public int getWeight(){
+        return this.weight;
+    }
+
+    /**
+     * A method to get the source of an existing arc
+     *
+     * @return the source of the arc
+     */
+    public Node getSource(){
+        return this.source;
+    }
+
+    /**
+     * A method to get the destination of an existing arc
+     *
+     * @return the destination of the arc
+     */
+    public Node getDestination(){
+        return this.destination;
+    }
+}
