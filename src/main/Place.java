@@ -1,3 +1,5 @@
+package main;
+
 public class Place implements Node {
     private int tokens;
 

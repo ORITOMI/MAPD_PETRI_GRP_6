@@ -1,3 +1,5 @@
+package main;
+
 public class Arc {
     private int weight;
     private Node source;
