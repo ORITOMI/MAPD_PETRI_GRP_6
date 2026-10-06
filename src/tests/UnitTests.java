@@ -5,6 +5,10 @@ import main.Arc;
 import main.Place;
 import main.Transition;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -19,47 +23,133 @@ public class UnitTests {
 
     @Test
     void testPetriNetConstructor(){
-        assertEquals(0 ,0);
+        // Assert that the constructor create lists with the required type
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+
+        assertTrue(petrinet.places instanceof List<Place>);
+        assertTrue(petrinet.transitions instanceof List<Transition>);
+        assertTrue(petrinet.arcs instanceof List<Arc>);
     }
 
     @Test
     void testAddPlace(){
-        assertEquals(0 ,0);
+        // Assert that we add a place to a petrinet with the given
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Place p = new Place(0);
+        petrinet.addPlace(p);
+
+        assertEquals(1, petrinet.places.size());
     }
 
     @Test
     void testDeletePlace(){
-        assertEquals(0 ,0);
+        // Assert if we can delete a place from a petrinet
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        Place p = new Place(0);
+        places.add(p);
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+
+        petrinet.deletePlace(p);
+
+        assertEquals(0, petrinet.places.size());
     }
 
     @Test
     void testAddTransition(){
-        assertEquals(0 ,0);
+        // Assert if we can add a transition to a petrinet
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Transition t = new Transition(petrinet);
+        petrinet.addTransition(t);
+
+        assertEquals(1, petrinet.transitions.size());
     }
 
     @Test
     void testDeleteTransition(){
-        assertEquals(0 ,0);
+        // Assert if we can delete a transition from a petrinet !!! We assume that addTransition is working !!!
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Transition t = new Transition(petrinet);
+        petrinet.addTransition(t);
+
+        petrinet.deleteTransition(t);
+
+        assertEquals(0, petrinet.transitions.size());
     }
 
     @Test
     void testAddArc(){
-        assertEquals(0 ,0);
+        // Assert that we add a arc to a petrinet
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Place p1 = new Place(0);
+        Place p2 = new Place(0);
+        Arc a = new Arc(0, p1, p2);
+        petrinet.addArc(a);
+
+        assertEquals(1, petrinet.arcs.size());
+        // NOTE : when adding an arc, we should check if the given source and the given destination are part of the petrinet (not implemented yet)
     }
 
     @Test
     void testDeleteArc(){
-        assertEquals(0 ,0);
+        // Assert if we can delete an arc from a petrinet
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        Place p1 = new Place(0);
+        Place p2 = new Place(0);
+        Arc a = new Arc(0, p1, p2);
+        arcs.add(a);
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+
+        petrinet.deleteArc(a);
+
+        assertEquals(0, petrinet.arcs.size());
     }
 
     @Test
     void testGetIncomingArcs(){
-        assertEquals(0 ,0);
+        // Assert if we can get all the arcs going in a given place from a petrinet
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        Place p1 = new Place(0);
+        Place p2 = new Place(0);
+        Arc a = new Arc(0, p1, p2);
+        arcs.add(a);
+        places.add(p1);
+        places.add(p2);
+        
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
     }
 
     @Test
     void testOutgoingArcs(){
-        assertEquals(0 ,0);
+
     }
 
     /*
@@ -68,32 +158,32 @@ public class UnitTests {
 
     @Test
     void testArcConstructor(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testChangeWeight(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testGetWeight(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testGetSource(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testGetDestination(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testEquals(){
-        assertEquals(0 ,0);
+
     }
 
     /*
@@ -102,22 +192,22 @@ public class UnitTests {
 
     @Test
     void testPlaceConstructor(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testAddTokens(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testRemoveTokens(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testGetTokens(){
-        assertEquals(0 ,0);
+
     }
 
     /*
@@ -126,16 +216,16 @@ public class UnitTests {
 
     @Test
     void testTransitionConstructor(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testIsFirable(){
-        assertEquals(0 ,0);
+
     }
 
     @Test
     void testFire(){
-        assertEquals(0 ,0);
+
     }
 }
