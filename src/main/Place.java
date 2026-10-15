@@ -38,4 +38,11 @@ public class Place implements Node {
     public int getTokens(){
         return this.tokens;
     }
+
+    /**
+     * A method to set the number of tokens in an existing place
+     */
+    public void setTokens(int n){
+        this.tokens = n;
+    }
 }

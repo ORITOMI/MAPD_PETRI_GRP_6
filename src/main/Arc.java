@@ -58,4 +58,22 @@ public class Arc {
     public boolean equals(Object obj) {
         return super.equals(obj);
     }
+
+    /**
+     * A method to know if a regular arc can be activated. We check that the source place has at least as tokens as the weight of the arc.
+     *
+     * @return a boolean that says if the arc is activable
+     */
+    public boolean isActive(){
+        Place source = (Place) this.getSource();
+        return source.getTokens() >= this.getWeight();
+    }
+
+    /**
+     * A method to consume a regular arc. We remove the weight of the arc in tokens in the source place.
+     */
+    public void consume(){
+        Place source = (Place) this.getSource();
+        source.removeTokens(this.getWeight());
+    }
 }
