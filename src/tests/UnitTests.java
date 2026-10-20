@@ -1,5 +1,8 @@
 package tests;
 
+import exception.ImpossibleArcException;
+import exception.ImpossibleWeightException;
+import exception.RemoveTokensException;
 import main.*;
 import org.junit.jupiter.api.Test;
 
@@ -143,6 +146,48 @@ public class UnitTests {
 
         assertEquals(0, petrinet.arcs.size());
     }
+    /**
+     * Assert if it throws an exception when adding an arc whose source and destination are both a place
+     */
+    @Test
+    void testAddArcWithTwoPlaces(){
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Place p1 = new Place(0);
+        Place p2 = new Place(1);
+
+        ImpossibleArcException exception = assertThrows(
+                ImpossibleArcException.class,
+                () -> {
+                    Arc a = new Arc(0, p1, p2);
+                }
+        );
+        assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition",exception.getMessage());
+    }
+    /**
+     * Assert if it throws an exception when adding an arc whose source and destination are both a transition
+     */
+    @Test
+    void testAddArcWithTwoTransitions(){
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Transition t1 = new Transition(petrinet);
+        Transition t2 = new Transition(petrinet);
+
+        ImpossibleArcException exception = assertThrows(
+                ImpossibleArcException.class,
+                () -> {
+                    Arc a = new Arc(0, t1, t2);
+                }
+        );
+        assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition",exception.getMessage());
+    }
 
     /**
      * Assert if we can get all the arcs going in a given place from a petrinet
@@ -246,6 +291,27 @@ public class UnitTests {
 
         assertEquals(3, a.getWeight());
     }
+    /**
+     * Assert that when changing the weight to an impossible one it throws an exception
+     */
+    @Test
+    void testChangeToImpossibleWeight(){
+        int w = 0;
+        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        Place s = new Place(0);
+        p.addPlace(s);
+        Transition d = new Transition(p);
+        p.addTransition(d);
+
+        Arc a = new Arc(w, s, d);
+        ImpossibleWeightException exception = assertThrows(ImpossibleWeightException.class,
+                ()-> {a.changeWeight(-3);}
+        );
+        assertEquals("The weight must be positive or null.",exception.getMessage());
+
+
+    }
+
 
     /**
      * Assert if we can find the source of an arc in a petrinet
@@ -302,8 +368,7 @@ public class UnitTests {
         p.addTransition(d);
 
         Arc a = new Arc(w, s, d);
-
-        assertTrue(a.equals(a));
+        assertEquals(a,a);
     }
 
     /**
@@ -379,7 +444,7 @@ public class UnitTests {
     }
 
     /**
-     * Assert that we can add tokens to an existing place in a petrinet
+     * Assert that we can remove tokens from an existing place in a petrinet
      * WE ASSUME THAT GETTOKENS WORKS
      */
     @Test
@@ -391,6 +456,23 @@ public class UnitTests {
 
         assertEquals(0, p.getTokens());
     }
+    /**
+     * Assert that we can't tokens from an existing place in a petrinet when the weight is higher than the number of tokens and thus raise an exception
+     * WE ASSUME THAT GETTOKENS WORKS
+     */
+    @Test
+    void testRemoveTokensException(){
+        int t = 1;
+
+        Place p = new Place(t);
+        RemoveTokensException exception = assertThrows(RemoveTokensException.class,
+                ()-> {p.removeTokens(2);}
+        );
+        assertEquals("There is not enough tokens in order to remove them",exception.getMessage());
+
+
+    }
+
 
     /**
      * Assert that we can add tokens to an existing place in a petrinet

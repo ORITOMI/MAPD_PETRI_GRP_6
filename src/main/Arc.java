@@ -4,6 +4,7 @@ import exception.ImpossibleArcException;
 import exception.ImpossibleWeightException;
 
 public class Arc {
+    //TODO Implements an error case that you can't have an arc that goes from the same source to the same destination
     private int weight;
     private Node source;
     private Node destination;
