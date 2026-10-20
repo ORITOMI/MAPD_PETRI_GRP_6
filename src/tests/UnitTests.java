@@ -115,8 +115,8 @@ public class UnitTests {
 
         PetriNet petrinet = new PetriNet(places, transitions, arcs);
         Place p1 = new Place(0);
-        Place p2 = new Place(0);
-        Arc a = new Arc(0, p1, p2);
+        Transition t = new Transition(petrinet);
+        Arc a = new Arc(0, p1, t);
         petrinet.addArc(a);
 
         assertEquals(1, petrinet.arcs.size());
@@ -340,7 +340,6 @@ public class UnitTests {
     /**
      * Assert that the constructor create lists with the required type
      */
-    //TODO: we must check that we cant connect two places or two transition (not implemented yet)
     @Test
     void testPlaceConstructor(){
         int t = 0;
