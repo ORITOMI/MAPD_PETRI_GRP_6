@@ -132,10 +132,10 @@ public class UnitTests {
         List<Arc> arcs = new ArrayList<>();
 
         Place p1 = new Place(0);
-        Place p2 = new Place(0);
-        Arc a = new Arc(0, p1, p2);
-        arcs.add(a);
         PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Transition t = new Transition(petrinet);
+        Arc a = new Arc(0, p1, t);
+        arcs.add(a);
 
         petrinet.deleteArc(a);
 
@@ -191,7 +191,6 @@ public class UnitTests {
     /**
      * Assert that the constructor create lists with the required type
      */
-    //TODO: we must check that we cant connect two places or two transition (not implemented yet)
     @Test
     void testArcConstructor(){
         PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
@@ -214,10 +213,14 @@ public class UnitTests {
     @Test
     void testGetWeight(){
         int w = 4;
-        Node s = new Place(0);
-        Node d = new Place(0);
+        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        Place s = new Place(0);
+        p.addPlace(s);
+        Transition d = new Transition(p);
+        p.addTransition(d);
 
         Arc a = new Arc(w, s, d);
+        p.addArc(a);
 
         assertEquals(4, a.getWeight());
     }
@@ -229,8 +232,11 @@ public class UnitTests {
     @Test
     void testChangeWeight(){
         int w = 0;
-        Node s = new Place(0);
-        Node d = new Place(0);
+        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        Place s = new Place(0);
+        p.addPlace(s);
+        Transition d = new Transition(p);
+        p.addTransition(d);
 
         Arc a = new Arc(w, s, d);
 
@@ -286,12 +292,16 @@ public class UnitTests {
      */
     @Test
     void testEquals(){
-        Place p1 = new Place(0);
-        Place p2 = new Place(0);
+        int w = 0;
+        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        Place s = new Place(0);
+        p.addPlace(s);
+        Transition d = new Transition(p);
+        p.addTransition(d);
 
-        Arc a1 = new Arc(0, p1, p2);
+        Arc a = new Arc(w, s, d);
 
-        assertTrue(a1.equals(a1));
+        assertTrue(a.equals(a));
     }
 
     /**

@@ -8,7 +8,8 @@ public class Arc {
     private Node destination;
 
     /**
-     * Constructs an arc with weight, a source and a destination
+     * Constructs an arc with weight, a source and a destination.
+     * If we try to construct an arc which link two places or two transition, we raise an exception.
      *
      * @param w the weight of the arc
      * @param s the source of the arc (a Node)
