@@ -1,6 +1,7 @@
 package main;
 
 import exception.ImpossibleArcException;
+import exception.ImpossibleWeightException;
 
 public class Arc {
     private int weight;
@@ -29,7 +30,10 @@ public class Arc {
      *
      * @param newWeight the new weight of the given arc
      */
-    public void changeWeight(int newWeight){
+    public void changeWeight(int newWeight) throws ImpossibleWeightException {
+        if (newWeight<0){
+            throw new ImpossibleWeightException("The weight must be positive or null.");
+        }
         this.weight = newWeight;
     }
 

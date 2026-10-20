@@ -66,6 +66,7 @@ public class PetriNet {
         if(!((this.places.contains(a.getSource())&&this.transitions.contains(a.getDestination()))||(this.places.contains(a.getDestination())&&this.transitions.contains(a.getSource())))){
             throw new ImpossibleArcException("This Arc can't be added because it has either not its source in the petrinet or not its destination in the petrinet");
         }
+        // TODO You can't add an arc with the same source and same destination
         this.arcs.add(a);
     }
 
