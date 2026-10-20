@@ -7,7 +7,6 @@ import java.util.List;
 
 public class PetriNet {
 
-    //TODO : Change class diagram with the definition used in this code
     //TODO : Implements error handling with messages and think about all the use cases
 
     public List<Place> places;
