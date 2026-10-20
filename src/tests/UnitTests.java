@@ -116,6 +116,8 @@ public class UnitTests {
         Place p1 = new Place(0);
         Transition t = new Transition(petrinet);
         Arc a = new Arc(0, p1, t);
+        petrinet.addPlace(p1);
+        petrinet.addTransition(t);
         petrinet.addArc(a);
 
         assertEquals(1, petrinet.arcs.size());
