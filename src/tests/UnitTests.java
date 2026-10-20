@@ -106,7 +106,6 @@ public class UnitTests {
     /**
      * Assert that we add a arc to a petrinet
      */
-    //TODO: when adding an arc, we should check if the given source and the given destination are part of the petrinet (not implemented yet)
     @Test
     void testAddArc(){
         List<Place> places = new ArrayList<>();
@@ -380,7 +379,6 @@ public class UnitTests {
      * Assert that we can add tokens to an existing place in a petrinet
      * WE ASSUME THAT GETTOKENS WORKS
      */
-    //TODO: We musn't be able to remove tokens to an empty place (not implemented yet)
     @Test
     void testRemoveTokens(){
         int t = 1;
