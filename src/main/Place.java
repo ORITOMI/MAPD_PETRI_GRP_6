@@ -1,5 +1,7 @@
 package main;
 
+import exception.RemoveTokensException;
+
 public class Place implements Node {
     private int tokens;
 
@@ -26,7 +28,10 @@ public class Place implements Node {
      *
      * @param n the number of tokens to remove in the place
      */
-    public void removeTokens(int n){
+    public void removeTokens(int n) throws RemoveTokensException {
+        if (n>this.tokens){
+            throw new RemoveTokensException("There is not enough tokens in order to remove them");
+        }
         this.tokens -= n;
     }
 

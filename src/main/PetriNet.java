@@ -1,5 +1,7 @@
 package main;
 
+import exception.ImpossibleArcException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,7 +63,10 @@ public class PetriNet {
      * A method to add an arc to an existing petrinet
      * @param a the arc we want to add to the petrinet
      */
-    public void addArc(Arc a){
+    public void addArc(Arc a) throws ImpossibleArcException {
+        if(!((this.places.contains(a.getSource())&&this.transitions.contains(a.getDestination()))||(this.places.contains(a.getDestination())&&this.transitions.contains(a.getSource())))){
+            throw new ImpossibleArcException("This Arc can't be added because it has either not its source in the petrinet or not its destination in the petrinet");
+        }
         this.arcs.add(a);
     }
 
