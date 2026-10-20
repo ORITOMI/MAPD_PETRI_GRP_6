@@ -1,18 +1,24 @@
 package main;
 
+import exception.ImpossibleArcException;
+
 public class Arc {
     private int weight;
     private Node source;
     private Node destination;
 
     /**
-     * Constructs an arc with weight, a source and a destination
+     * Constructs an arc with weight, a source and a destination.
+     * If we try to construct an arc which link two places or two transition, we raise an exception.
      *
      * @param w the weight of the arc
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
      */
-    public Arc(int w, Node s, Node d){
+    public Arc(int w, Node s, Node d) throws ImpossibleArcException {
+        if (s.getClass()==d.getClass()){
+            throw new ImpossibleArcException("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition");
+        }
         this.weight = w;
         this.source = s;
         this.destination = d;
@@ -57,5 +63,23 @@ public class Arc {
     @Override
     public boolean equals(Object obj) {
         return super.equals(obj);
+    }
+
+    /**
+     * A method to know if a regular arc can be activated. We check that the source place has at least as tokens as the weight of the arc.
+     *
+     * @return a boolean that says if the arc is activable
+     */
+    public boolean isActive(){
+        Place source = (Place) this.getSource();
+        return source.getTokens() >= this.getWeight();
+    }
+
+    /**
+     * A method to consume a regular arc. We remove the weight of the arc in tokens in the source place.
+     */
+    public void consume(){
+        Place source = (Place) this.getSource();
+        source.removeTokens(this.getWeight());
     }
 }

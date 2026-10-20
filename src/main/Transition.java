@@ -23,13 +23,11 @@ public class Transition implements Node {
         boolean result = true;
 
         for (Arc arc : incomingArcs) {
-            Place linkedPlace = (Place) arc.getSource();
-            if (linkedPlace.getTokens() < arc.getWeight()) {
+            if (!arc.isActive()) {
                 result = false;
                 break;
             }
         }
-
         return result;
     }
 
@@ -41,8 +39,7 @@ public class Transition implements Node {
         List<Arc> outgoingArcs = petriNet.getOutgoingArcs(this);
 
         for (Arc arc : incomingArcs) {
-            Place linkedPlace = (Place) arc.getSource();
-            linkedPlace.removeTokens(arc.getWeight());
+            arc.consume();
         }
 
         for (Arc arc : outgoingArcs) {
