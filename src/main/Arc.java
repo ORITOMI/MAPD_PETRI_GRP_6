@@ -1,5 +1,7 @@
 package main;
 
+import exception.ImpossibleArcException;
+
 public class Arc {
     private int weight;
     private Node source;
@@ -12,7 +14,10 @@ public class Arc {
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
      */
-    public Arc(int w, Node s, Node d){
+    public Arc(int w, Node s, Node d) throws ImpossibleArcException {
+        if (s.getClass()==d.getClass()){
+            throw new ImpossibleArcException("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition");
+        }
         this.weight = w;
         this.source = s;
         this.destination = d;
