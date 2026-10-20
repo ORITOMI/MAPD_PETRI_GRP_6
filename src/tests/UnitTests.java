@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * A class for the unit tests of PetriNets.
  */
+// TODO Add test in order to find if the exception are working
 public class UnitTests {
 
     /*
