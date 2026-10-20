@@ -194,11 +194,16 @@ public class UnitTests {
     //TODO: we must check that we cant connect two places or two transition (not implemented yet)
     @Test
     void testArcConstructor(){
+        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
         int w = 0;
-        Node s = new Place(0);
-        Node d = new Place(0);
+        Place s = new Place(0);
+        p.addPlace(s);
+        Transition d = new Transition(p);
+        p.addTransition(d);
+
 
         Arc a = new Arc(w, s, d);
+        p.addArc(a);
 
         assertTrue(a instanceof Arc);
     }
