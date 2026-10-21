@@ -4,7 +4,6 @@ import exception.ImpossibleArcException;
 import exception.ImpossibleWeightException;
 
 public class Arc {
-    //TODO Implements an error case that you can't have an arc that goes from the same source to the same destination
     private int weight;
     private Node source;
     private Node destination;
@@ -17,9 +16,12 @@ public class Arc {
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
      */
-    public Arc(int w, Node s, Node d) throws ImpossibleArcException {
+    public Arc(int w, Node s, Node d) throws ImpossibleArcException, ImpossibleWeightException {
         if (s.getClass()==d.getClass()){
             throw new ImpossibleArcException("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition");
+        }
+        if (w<0){
+            throw new ImpossibleWeightException("The weight must be positive or null.");
         }
         this.weight = w;
         this.source = s;

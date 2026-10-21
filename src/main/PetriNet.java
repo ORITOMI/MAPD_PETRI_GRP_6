@@ -64,9 +64,13 @@ public class PetriNet {
      */
     public void addArc(Arc a) throws ImpossibleArcException {
         if(!((this.places.contains(a.getSource())&&this.transitions.contains(a.getDestination()))||(this.places.contains(a.getDestination())&&this.transitions.contains(a.getSource())))){
-            throw new ImpossibleArcException("This Arc can't be added because it has either not its source in the petrinet or not its destination in the petrinet");
+            throw new ImpossibleArcException("This arc can't be added because it has either not its source in the petrinet or not its destination in the petrinet");
         }
-        // TODO You can't add an arc with the same source and same destination
+        for(Arc arcInPetriNet : arcs){
+            if(arcInPetriNet.getSource()==a.getSource()&&arcInPetriNet.getDestination()==a.getDestination()){
+                throw new ImpossibleArcException("This arc already exist thus you cannot create the same arc twice.");
+            }
+        }
         this.arcs.add(a);
     }
 

@@ -126,25 +126,6 @@ public class UnitTests {
     }
 
     /**
-     * Assert if we can delete an arc from a petrinet
-     */
-    @Test
-    void testDeleteArc(){
-        List<Place> places = new ArrayList<>();
-        List<Transition> transitions = new ArrayList<>();
-        List<Arc> arcs = new ArrayList<>();
-
-        Place p1 = new Place(0);
-        PetriNet petrinet = new PetriNet(places, transitions, arcs);
-        Transition t = new Transition(petrinet);
-        Arc a = new Arc(0, p1, t);
-        arcs.add(a);
-
-        petrinet.deleteArc(a);
-
-        assertEquals(0, petrinet.arcs.size());
-    }
-    /**
      * Assert if it throws an exception when adding an arc whose source and destination are both a place
      */
     @Test
@@ -185,6 +166,52 @@ public class UnitTests {
                 }
         );
         assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition",exception.getMessage());
+    }
+
+    /**
+     * Assert if it throws an exception when adding two arcs in the petrinet with the same source and destination
+     */
+    @Test
+    void testAddArcsWithSameSourcesAndDestinations(){
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Place p = new Place(0);
+        Transition t = new Transition(petrinet);
+        petrinet.addTransition(t);
+        petrinet.addPlace(p);
+        Arc a1 = new Arc(1, p, t);
+        Arc a2 = new Arc(5, p, t);
+        petrinet.addArc(a1);
+        ImpossibleArcException exception = assertThrows(
+                ImpossibleArcException.class,
+                () -> {
+                    petrinet.addArc(a2);
+                }
+        );
+        assertEquals("This arc already exist thus you cannot create the same arc twice.",exception.getMessage());
+    }
+
+    /**
+     * Assert if we can delete an arc from a petrinet
+     */
+    @Test
+    void testDeleteArc(){
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        Place p1 = new Place(0);
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Transition t = new Transition(petrinet);
+        Arc a = new Arc(0, p1, t);
+        arcs.add(a);
+
+        petrinet.deleteArc(a);
+
+        assertEquals(0, petrinet.arcs.size());
     }
 
     /**
@@ -289,6 +316,28 @@ public class UnitTests {
 
         assertEquals(3, a.getWeight());
     }
+
+    /**
+     * Assert that when creating an arc with a negative weight, it throws an exception
+     */
+    @Test
+    void testCreateArcWithImpossibleWeight(){
+        int w = -1;
+        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        Place s = new Place(0);
+        p.addPlace(s);
+        Transition d = new Transition(p);
+        p.addTransition(d);
+
+
+        ImpossibleWeightException exception = assertThrows(ImpossibleWeightException.class,
+                ()-> {Arc a = new Arc(w, s, d);}
+        );
+        assertEquals("The weight must be positive or null.",exception.getMessage());
+
+
+    }
+
     /**
      * Assert that when changing the weight to an impossible one it throws an exception
      */
