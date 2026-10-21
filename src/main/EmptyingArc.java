@@ -1,5 +1,7 @@
 package main;
 
+import exception.ImpossibleEmptyingArcException;
+
 public class EmptyingArc extends Arc {
     /**
      * Constructs an arc with weight, a source and a destination
@@ -8,10 +10,12 @@ public class EmptyingArc extends Arc {
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
      */
-    public EmptyingArc(int w, Node s, Node d) {
+    public EmptyingArc(int w, Node s, Node d) throws ImpossibleEmptyingArcException {
+        if (s.getClass()== Transition.class||d.getClass()== Place.class){
+            throw new ImpossibleEmptyingArcException("It is impossible to create an EmptyingArc with a transition as the source or a place as the destination.");
+        }
         super(w, s, d);
     }
-    //TODO: We must not be able to create a emptying arc going from a transition to a place (only from a place to a transition)
 
     /**
      * A method to know if a emptying arc is active (if there is at least one token in the source place)

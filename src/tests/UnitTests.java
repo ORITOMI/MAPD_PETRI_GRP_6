@@ -1,8 +1,6 @@
 package tests;
 
-import exception.ImpossibleArcException;
-import exception.ImpossibleWeightException;
-import exception.RemoveTokensException;
+import exception.*;
 import main.*;
 import org.junit.jupiter.api.Test;
 
@@ -600,6 +598,29 @@ public class UnitTests {
         assertEquals(0, petrinet.places.getFirst().getTokens());
     }
 
+    /**
+     * Assert that we can't create a ZeroArc with a place as the source
+     */
+    @Test
+    void testCreateImpossibleZeroArc(){
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Place p1 = new Place(0);
+        Transition t = new Transition(petrinet);
+        petrinet.addPlace(p1);
+        petrinet.addTransition(t);
+
+        ImpossibleZeroArcException exception = assertThrows(ImpossibleZeroArcException.class,
+                ()-> {ZeroArc a = new ZeroArc(2, t, p1);}
+        );
+        assertEquals("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.",exception.getMessage());
+
+
+    }
+
     /*
      * Units tests for EmptyingArc.java
      */
@@ -646,5 +667,27 @@ public class UnitTests {
         petrinet.arcs.getFirst().consume();
 
         assertEquals(0, petrinet.places.getFirst().getTokens());
+    }
+    /**
+     * Assert that we can't create a ZeroArc with a place as the source
+     */
+    @Test
+    void testCreateImpossibleEmptyingArc(){
+        List<Place> places = new ArrayList<>();
+        List<Transition> transitions = new ArrayList<>();
+        List<Arc> arcs = new ArrayList<>();
+
+        PetriNet petrinet = new PetriNet(places, transitions, arcs);
+        Place p1 = new Place(0);
+        Transition t = new Transition(petrinet);
+        petrinet.addPlace(p1);
+        petrinet.addTransition(t);
+
+        ImpossibleEmptyingArcException exception = assertThrows(ImpossibleEmptyingArcException.class,
+                ()-> {EmptyingArc a = new EmptyingArc(2, t, p1);}
+        );
+        assertEquals("It is impossible to create an EmptyingArc with a transition as the source or a place as the destination.",exception.getMessage());
+
+
     }
 }

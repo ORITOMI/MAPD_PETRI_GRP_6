@@ -1,5 +1,8 @@
 package main;
 
+import exception.ImpossibleEmptyingArcException;
+import exception.ImpossibleZeroArcException;
+
 public class ZeroArc extends Arc{
 
     /**
@@ -9,10 +12,12 @@ public class ZeroArc extends Arc{
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
      */
-    public ZeroArc(int w, Node s, Node d) {
+    public ZeroArc(int w, Node s, Node d) throws ImpossibleZeroArcException {
+        if (s.getClass()== Transition.class||d.getClass()== Place.class){
+            throw new ImpossibleZeroArcException("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.");
+        }
         super(w, s, d);
     }
-    //TODO: We must not be able to create a zero arc going from a transition to a place (only from a place to a transition)
 
     /**
      * A method to know if a zero arc is active (if there is no tokens in the source place)
