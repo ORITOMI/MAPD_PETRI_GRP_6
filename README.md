@@ -1,6 +1,8 @@
 # MAPD_PETRI_GRP_6
 GitHub project for the Java Petri project.
 ## 1. General architecture of the project
+_This project is currently using openjdk-26._
+
 This project is divided in two folders : 
 * documentation : a folder with the generated Javadoc that explains how methods and constructors works
 * src : a folder with 3 sub-folders. src, which is the source code, tests, which are the unit tests and the integration tests, and exception, which is the handling of exception in this code.
