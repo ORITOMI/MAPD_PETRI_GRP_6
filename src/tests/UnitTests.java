@@ -503,7 +503,7 @@ public class UnitTests {
         assertEquals(0, p.getTokens());
     }
     /**
-     * Assert that we can't tokens from an existing place in a petrinet when the weight is higher than the number of tokens and thus raise an exception
+     * Assert that we can't remove tokens from an existing place in a petrinet when the weight is higher than the number of tokens and thus raise an exception
      * WE ASSUME THAT GETTOKENS WORKS
      */
     @Test
