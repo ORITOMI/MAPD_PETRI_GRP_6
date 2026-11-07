@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TransferQueue;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class UnitTests {
 
     /*
-     * Units tests for PetriNet.java
+     * Unit tests for PetriNet.java
      */
 
     /**
@@ -31,9 +30,9 @@ public class UnitTests {
 
         PetriNet petrinet = new PetriNet(places, transitions, arcs);
 
-        assertTrue(petrinet.places instanceof List<Place>);
-        assertTrue(petrinet.transitions instanceof List<Transition>);
-        assertTrue(petrinet.arcs instanceof List<Arc>);
+        assertTrue(petrinet.getPlaces() instanceof List<Place>);
+        assertTrue(petrinet.getTransitions() instanceof List<Transition>);
+        assertTrue(petrinet.getArcs() instanceof List<Arc>);
     }
 
     /**
@@ -49,7 +48,7 @@ public class UnitTests {
         Place p = new Place(0);
         petrinet.addPlace(p);
 
-        assertEquals(1, petrinet.places.size());
+        assertEquals(1, petrinet.getPlaces().size());
     }
 
     /**
@@ -67,7 +66,7 @@ public class UnitTests {
 
         petrinet.deletePlace(p);
 
-        assertEquals(0, petrinet.places.size());
+        assertEquals(0, petrinet.getPlaces().size());
     }
 
     /**
@@ -83,7 +82,7 @@ public class UnitTests {
         Transition t = new Transition(petrinet);
         petrinet.addTransition(t);
 
-        assertEquals(1, petrinet.transitions.size());
+        assertEquals(1, petrinet.getTransitions().size());
     }
 
     /**
@@ -101,7 +100,7 @@ public class UnitTests {
 
         petrinet.deleteTransition(t);
 
-        assertEquals(0, petrinet.transitions.size());
+        assertEquals(0, petrinet.getTransitions().size());
     }
 
     /**
@@ -121,7 +120,7 @@ public class UnitTests {
         petrinet.addTransition(t);
         petrinet.addArc(a);
 
-        assertEquals(1, petrinet.arcs.size());
+        assertEquals(1, petrinet.getArcs().size());
     }
 
     /**
@@ -210,7 +209,7 @@ public class UnitTests {
 
         petrinet.deleteArc(a);
 
-        assertEquals(0, petrinet.arcs.size());
+        assertEquals(0, petrinet.getArcs().size());
     }
 
     /**
@@ -256,7 +255,7 @@ public class UnitTests {
     }
 
     /*
-     * Units tests for Arc.java
+     * Unit tests for Arc.java
      */
 
     /**
@@ -377,7 +376,7 @@ public class UnitTests {
         Arc a = new Arc(0, t, p1);
         petrinet.addArc(a);
 
-        assertEquals(t, petrinet.arcs.getFirst().getSource());
+        assertEquals(t, petrinet.getArcs().getFirst().getSource());
     }
 
     /**
@@ -398,7 +397,7 @@ public class UnitTests {
         Arc a = new Arc(0, t, p1);
         petrinet.addArc(a);
 
-        assertEquals(p1, petrinet.arcs.getFirst().getDestination());
+        assertEquals(p1, petrinet.getArcs().getFirst().getDestination());
     }
 
     /**
@@ -435,7 +434,7 @@ public class UnitTests {
         Arc a = new Arc(2, p1, t);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.arcs.getFirst().isActive());
+        assertTrue(petrinet.getArcs().getFirst().isActive());
     }
 
     /**
@@ -456,13 +455,13 @@ public class UnitTests {
         Arc a = new Arc(2, p1, t);
         petrinet.addArc(a);
 
-        petrinet.arcs.getFirst().consume();
+        petrinet.getArcs().getFirst().consume();
 
-        assertEquals(1, petrinet.places.getFirst().getTokens());
+        assertEquals(1, petrinet.getPlaces().getFirst().getTokens());
     }
 
     /*
-     * Units tests for Place.java
+     * Unit tests for Place.java
      */
 
     /**
@@ -549,7 +548,7 @@ public class UnitTests {
     }
 
     /*
-     * Units tests for Transition.java
+     * Unit tests for Transition.java
      */
 
     /**
@@ -586,7 +585,7 @@ public class UnitTests {
         Arc a = new Arc(1, t, p1);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.transitions.getFirst().isFirable());
+        assertTrue(petrinet.getTransitions().getFirst().isFirable());
     }
 
     /**
@@ -599,7 +598,7 @@ public class UnitTests {
     }
 
     /*
-     * Units tests for ZeroArc.java
+     * Unit tests for ZeroArc.java
      */
 
     /**
@@ -620,7 +619,7 @@ public class UnitTests {
         ZeroArc a = new ZeroArc(2, p1, t);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.arcs.getFirst().isActive());
+        assertTrue(petrinet.getArcs().getFirst().isActive());
     }
 
     /**
@@ -641,9 +640,9 @@ public class UnitTests {
         ZeroArc a = new ZeroArc(2, p1, t);
         petrinet.addArc(a);
 
-        petrinet.arcs.getFirst().consume();
+        petrinet.getArcs().getFirst().consume();
 
-        assertEquals(0, petrinet.places.getFirst().getTokens());
+        assertEquals(0, petrinet.getPlaces().getFirst().getTokens());
     }
 
     /**
@@ -670,7 +669,7 @@ public class UnitTests {
     }
 
     /*
-     * Units tests for EmptyingArc.java
+     * Unit tests for EmptyingArc.java
      */
 
     /**
@@ -691,7 +690,7 @@ public class UnitTests {
         EmptyingArc a = new EmptyingArc(2, p1, t);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.arcs.getFirst().isActive());
+        assertTrue(petrinet.getArcs().getFirst().isActive());
     }
 
     /**
@@ -712,9 +711,9 @@ public class UnitTests {
         EmptyingArc a = new EmptyingArc(12, p1, t);
         petrinet.addArc(a);
 
-        petrinet.arcs.getFirst().consume();
+        petrinet.getArcs().getFirst().consume();
 
-        assertEquals(0, petrinet.places.getFirst().getTokens());
+        assertEquals(0, petrinet.getPlaces().getFirst().getTokens());
     }
     /**
      * Assert that we can't create a ZeroArc with a place as the source

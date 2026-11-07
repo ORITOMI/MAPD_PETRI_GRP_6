@@ -1,6 +1,5 @@
 package main;
 
-import exception.ImpossibleEmptyingArcException;
 import exception.ImpossibleZeroArcException;
 
 public class ZeroArc extends Arc{
