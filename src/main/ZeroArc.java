@@ -13,10 +13,11 @@ public class ZeroArc extends Arc{
      * @param d the destination of the arc (a Node)
      */
     public ZeroArc(int w, Node s, Node d) throws ImpossibleZeroArcException {
+        super(w, s, d);
         if (s.getClass()== Transition.class||d.getClass()== Place.class){
             throw new ImpossibleZeroArcException("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.");
         }
-        super(w, s, d);
+
     }
 
     /**

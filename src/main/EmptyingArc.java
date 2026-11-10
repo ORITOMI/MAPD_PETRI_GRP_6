@@ -11,10 +11,11 @@ public class EmptyingArc extends Arc {
      * @param d the destination of the arc (a Node)
      */
     public EmptyingArc(int w, Node s, Node d) throws ImpossibleEmptyingArcException {
+        super(w, s, d);
         if (s.getClass()== Transition.class||d.getClass()== Place.class){
             throw new ImpossibleEmptyingArcException("It is impossible to create an EmptyingArc with a transition as the source or a place as the destination.");
         }
-        super(w, s, d);
+
     }
 
     /**
