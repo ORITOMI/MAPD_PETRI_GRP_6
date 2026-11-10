@@ -20,7 +20,7 @@ public class Arc {
         if (s.getClass()==d.getClass()){
             throw new ImpossibleArcException("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition");
         }
-        if (w<0){
+        if (w<0) {
             throw new ImpossibleWeightException("The weight must be positive or null.");
         }
         this.weight = w;

@@ -7,12 +7,12 @@ import java.util.List;
 
 public class PetriNet {
 
-    //TODO : Implements error handling with messages and think about all the use cases
-
-    public List<Place> places;
-    public List<Transition> transitions;
-    public List<Arc> arcs;
-
+    private List<Place> places;
+    private List<Transition> transitions;
+    private List<Arc> arcs;
+    private boolean arcInPetriNet(Arc a){
+        return ((this.places.contains(a.getSource())&&this.transitions.contains(a.getDestination()))||(this.places.contains(a.getDestination())&&this.transitions.contains(a.getSource())));
+    }
     /**
      * Constructs a PetriNet with places, transition and arcs
      *
@@ -32,6 +32,16 @@ public class PetriNet {
      */
     public void addPlace(Place p){
         this.places.add(p);
+    }
+
+    public List<Arc> getArcs(){
+        return this.arcs;
+    }
+    public List<Place> getPlaces(){
+        return this.places;
+    }
+    public List<Transition> getTransitions(){
+        return this.transitions;
     }
 
     /**
@@ -62,8 +72,9 @@ public class PetriNet {
      * A method to add an arc to an existing petrinet
      * @param a the arc we want to add to the petrinet
      */
+
     public void addArc(Arc a) throws ImpossibleArcException {
-        if(!((this.places.contains(a.getSource())&&this.transitions.contains(a.getDestination()))||(this.places.contains(a.getDestination())&&this.transitions.contains(a.getSource())))){
+        if(!arcInPetriNet(a)){
             throw new ImpossibleArcException("This arc can't be added because it has either not its source in the petrinet or not its destination in the petrinet");
         }
         for(Arc arcInPetriNet : arcs){
@@ -100,8 +111,8 @@ public class PetriNet {
 
     /**
      * A method to get all the outcoming arcs from a given transition
-     * @param t the transition which we want to get the outcomings arcs
-     * @return a list of the outcomings arcs
+     * @param t the transition which we want to get the outcoming arcs
+     * @return a list of the outcoming arcs
      */
     public List<Arc> getOutgoingArcs(Transition t){
         List<Arc> results = new ArrayList<Arc>();
