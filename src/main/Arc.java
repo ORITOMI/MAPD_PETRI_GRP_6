@@ -15,6 +15,8 @@ public class Arc {
      * @param w the weight of the arc
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
+     * @throws ImpossibleWeightException when the weight given is not valid
+     * @throws ImpossibleArcException when the source and destination are both Place or both Transition
      */
     public Arc(int w, Node s, Node d) throws ImpossibleArcException, ImpossibleWeightException {
         if (s.getClass()==d.getClass()){
@@ -32,6 +34,7 @@ public class Arc {
      * A method to change the weight of an existing arc
      *
      * @param newWeight the new weight of the given arc
+     * @throws ImpossibleWeightException when the weight given is not valid
      */
     public void changeWeight(int newWeight) throws ImpossibleWeightException {
         if (newWeight<0){
@@ -65,11 +68,6 @@ public class Arc {
      */
     public Node getDestination(){
         return this.destination;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        return super.equals(obj);
     }
 
     /**

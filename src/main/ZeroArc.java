@@ -1,6 +1,6 @@
 package main;
 
-import exception.ImpossibleZeroArcException;
+import exception.ImpossibleArcException;
 
 public class ZeroArc extends Arc{
 
@@ -10,11 +10,12 @@ public class ZeroArc extends Arc{
      * @param w the weight of the arc
      * @param s the source of the arc (a Node)
      * @param d the destination of the arc (a Node)
+     * @throws ImpossibleArcException when either the source is a transition or the destination a place
      */
-    public ZeroArc(int w, Node s, Node d) throws ImpossibleZeroArcException {
+    public ZeroArc(int w, Node s, Node d) throws ImpossibleArcException {
         super(w, s, d);
         if (s.getClass()== Transition.class||d.getClass()== Place.class){
-            throw new ImpossibleZeroArcException("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.");
+            throw new ImpossibleArcException("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.");
         }
 
     }

@@ -1,7 +1,5 @@
 package main;
 
-import exception.ImpossibleEmptyingArcException;
-
 public class EmptyingArc extends Arc {
     /**
      * Constructs an arc with weight, a source and a destination

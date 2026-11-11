@@ -1,7 +1,5 @@
 package main;
 
-import exception.RemoveTokensException;
-
 public class Place implements Node {
     private int tokens;
 
@@ -9,6 +7,7 @@ public class Place implements Node {
      * Constructs a place with a number of tokens
      *
      * @param t the number of tokens in the place
+     * @throws IllegalArgumentException when the number of tokens given is negative
      */
     public Place(int t){
         if(t<0){
@@ -21,6 +20,7 @@ public class Place implements Node {
      * A method to add tokens to an existing place
      *
      * @param n the number of tokens to add in the place
+     * @throws IllegalArgumentException when the number of tokens given is negative
      */
     public void addTokens(int n){
         if(n<0){
@@ -35,13 +35,11 @@ public class Place implements Node {
      * A method to remove tokens from an existing place
      *
      * @param n the number of tokens to remove in the place
+     * @throws IllegalArgumentException when the number of tokens to be removed is negative or when there is not enough token to be removed
      */
-    public void removeTokens(int n) throws RemoveTokensException {
-        if (n>this.tokens){
-            throw new RemoveTokensException("There is not enough tokens in order to remove them");
-        }
-        if(n<0){
-            throw new IllegalArgumentException("You can't remove a negative amount of token.");
+    public void removeTokens(int n) throws IllegalArgumentException {
+        if(n<0||n>this.tokens){
+            throw new IllegalArgumentException("You can't remove this amount of tokens.");
         }
         this.tokens -= n;
 

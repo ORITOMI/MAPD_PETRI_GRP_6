@@ -413,7 +413,7 @@ public class UnitTests {
         p.addTransition(d);
 
         Arc a = new Arc(w, s, d);
-        assertEquals(a,a);
+        assertTrue(a.equals(a));
     }
 
     /**
@@ -510,10 +510,10 @@ public class UnitTests {
         int t = 1;
 
         Place p = new Place(t);
-        RemoveTokensException exception = assertThrows(RemoveTokensException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 ()-> {p.removeTokens(2);}
         );
-        assertEquals("There is not enough tokens in order to remove them",exception.getMessage());
+        assertEquals("You can't remove this amount of tokens.",exception.getMessage());
 
 
     }
@@ -660,7 +660,7 @@ public class UnitTests {
         petrinet.addPlace(p1);
         petrinet.addTransition(t);
 
-        ImpossibleZeroArcException exception = assertThrows(ImpossibleZeroArcException.class,
+        ImpossibleArcException exception = assertThrows(ImpossibleArcException.class,
                 ()-> {ZeroArc a = new ZeroArc(2, t, p1);}
         );
         assertEquals("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.",exception.getMessage());
@@ -730,7 +730,7 @@ public class UnitTests {
         petrinet.addPlace(p1);
         petrinet.addTransition(t);
 
-        ImpossibleEmptyingArcException exception = assertThrows(ImpossibleEmptyingArcException.class,
+        ImpossibleArcException exception = assertThrows(ImpossibleArcException.class,
                 ()-> {EmptyingArc a = new EmptyingArc(2, t, p1);}
         );
         assertEquals("It is impossible to create an EmptyingArc with a transition as the source or a place as the destination.",exception.getMessage());

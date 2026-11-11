@@ -1,7 +1,5 @@
 package main;
 
-import exception.RemoveTokensException;
-
 public class Place implements Node {
     private int tokens;
 
