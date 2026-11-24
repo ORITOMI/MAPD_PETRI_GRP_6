@@ -23,23 +23,24 @@ public class UnitTests {
      * Assert that the constructor create lists with the required type
      */
     @Test
-    void testPetriNetConstructor(){
+    void testPetriNetConstructor() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
 
         PetriNet petrinet = new PetriNet(places, transitions, arcs);
 
-        assertTrue(petrinet.getPlaces() instanceof List<Place>);
-        assertTrue(petrinet.getTransitions() instanceof List<Transition>);
-        assertTrue(petrinet.getArcs() instanceof List<Arc>);
+        assertTrue(petrinet.getPlaces() instanceof List);
+        assertTrue(petrinet.getTransitions() instanceof List);
+        assertTrue(petrinet.getArcs() instanceof List);
+
     }
 
     /**
      * Assert that we add a place to a petrinet with the given petrinet
      */
     @Test
-    void testAddPlace(){
+    void testAddPlace() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -55,7 +56,7 @@ public class UnitTests {
      * Assert if we can delete a place from a petrinet
      */
     @Test
-    void testDeletePlace(){
+    void testDeletePlace() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -73,7 +74,7 @@ public class UnitTests {
      * Assert if we can add a transition to a petrinet
      */
     @Test
-    void testAddTransition(){
+    void testAddTransition() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -89,7 +90,7 @@ public class UnitTests {
      * Assert if we can delete a transition from a petrinet !!! We assume that addTransition is working !!!
      */
     @Test
-    void testDeleteTransition(){
+    void testDeleteTransition() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -107,7 +108,7 @@ public class UnitTests {
      * Assert that we add a arc to a petrinet
      */
     @Test
-    void testAddArc(){
+    void testAddArc() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -127,7 +128,7 @@ public class UnitTests {
      * Assert if it throws an exception when adding an arc whose source and destination are both a place
      */
     @Test
-    void testAddArcWithTwoPlaces(){
+    void testAddArcWithTwoPlaces() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -142,13 +143,14 @@ public class UnitTests {
                     Arc a = new Arc(0, p1, p2);
                 }
         );
-        assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition",exception.getMessage());
+        assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition", exception.getMessage());
     }
+
     /**
      * Assert if it throws an exception when adding an arc whose source and destination are both a transition
      */
     @Test
-    void testAddArcWithTwoTransitions(){
+    void testAddArcWithTwoTransitions() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -163,14 +165,14 @@ public class UnitTests {
                     Arc a = new Arc(0, t1, t2);
                 }
         );
-        assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition",exception.getMessage());
+        assertEquals("This arc can't exist in a Petri Net (either the source and destination are both a place or they are both a transition", exception.getMessage());
     }
 
     /**
      * Assert if it throws an exception when adding two arcs in the petrinet with the same source and destination
      */
     @Test
-    void testAddArcsWithSameSourcesAndDestinations(){
+    void testAddArcsWithSameSourcesAndDestinations() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -189,14 +191,14 @@ public class UnitTests {
                     petrinet.addArc(a2);
                 }
         );
-        assertEquals("This arc already exist thus you cannot create the same arc twice.",exception.getMessage());
+        assertEquals("This arc already exist thus you cannot create the same arc twice.", exception.getMessage());
     }
 
     /**
      * Assert if we can delete an arc from a petrinet
      */
     @Test
-    void testDeleteArc(){
+    void testDeleteArc() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -217,7 +219,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testGetIncomingArcs(){
+    void testGetIncomingArcs() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -230,7 +232,7 @@ public class UnitTests {
         Arc a = new Arc(0, p1, t);
         petrinet.addArc(a);
 
-        assertEquals(a, petrinet.getIncomingArcs(t).getFirst());
+        assertEquals(a, petrinet.getIncomingArcs(t).get(0));
     }
 
     /**
@@ -238,7 +240,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a transition going in a place
      */
     @Test
-    void testOutgoingArcs(){
+    void testOutgoingArcs() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -251,7 +253,7 @@ public class UnitTests {
         Arc a = new Arc(0, t, p1);
         petrinet.addArc(a);
 
-        assertEquals(a, petrinet.getOutgoingArcs(t).getFirst());
+        assertEquals(a, petrinet.getOutgoingArcs(t).get(0));
     }
 
     /*
@@ -262,8 +264,8 @@ public class UnitTests {
      * Assert that the constructor create lists with the required type
      */
     @Test
-    void testArcConstructor(){
-        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+    void testArcConstructor() {
+        PetriNet p = new PetriNet(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         int w = 0;
         Place s = new Place(0);
         p.addPlace(s);
@@ -281,9 +283,9 @@ public class UnitTests {
      * Assert that we can get the weight of a given arc in a petrinet
      */
     @Test
-    void testGetWeight(){
+    void testGetWeight() {
         int w = 4;
-        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        PetriNet p = new PetriNet(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Place s = new Place(0);
         p.addPlace(s);
         Transition d = new Transition(p);
@@ -300,9 +302,9 @@ public class UnitTests {
      * We assume that getWeight is working !!
      */
     @Test
-    void testChangeWeight(){
+    void testChangeWeight() {
         int w = 0;
-        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        PetriNet p = new PetriNet(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Place s = new Place(0);
         p.addPlace(s);
         Transition d = new Transition(p);
@@ -319,9 +321,9 @@ public class UnitTests {
      * Assert that when creating an arc with a negative weight, it throws an exception
      */
     @Test
-    void testCreateArcWithImpossibleWeight(){
+    void testCreateArcWithImpossibleWeight() {
         int w = -1;
-        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        PetriNet p = new PetriNet(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Place s = new Place(0);
         p.addPlace(s);
         Transition d = new Transition(p);
@@ -329,9 +331,11 @@ public class UnitTests {
 
 
         ImpossibleWeightException exception = assertThrows(ImpossibleWeightException.class,
-                ()-> {Arc a = new Arc(w, s, d);}
+                () -> {
+                    Arc a = new Arc(w, s, d);
+                }
         );
-        assertEquals("The weight must be positive or null.",exception.getMessage());
+        assertEquals("The weight must be positive or null.", exception.getMessage());
 
 
     }
@@ -340,9 +344,9 @@ public class UnitTests {
      * Assert that when changing the weight to an impossible one it throws an exception
      */
     @Test
-    void testChangeToImpossibleWeight(){
+    void testChangeToImpossibleWeight() {
         int w = 0;
-        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        PetriNet p = new PetriNet(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Place s = new Place(0);
         p.addPlace(s);
         Transition d = new Transition(p);
@@ -350,9 +354,11 @@ public class UnitTests {
 
         Arc a = new Arc(w, s, d);
         ImpossibleWeightException exception = assertThrows(ImpossibleWeightException.class,
-                ()-> {a.changeWeight(-3);}
+                () -> {
+                    a.changeWeight(-3);
+                }
         );
-        assertEquals("The weight must be positive or null.",exception.getMessage());
+        assertEquals("The weight must be positive or null.", exception.getMessage());
 
 
     }
@@ -363,7 +369,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a transition going in a place
      */
     @Test
-    void testGetSource(){
+    void testGetSource() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -376,7 +382,7 @@ public class UnitTests {
         Arc a = new Arc(0, t, p1);
         petrinet.addArc(a);
 
-        assertEquals(t, petrinet.getArcs().getFirst().getSource());
+        assertEquals(t, petrinet.getArcs().get(0).getSource());
     }
 
     /**
@@ -384,7 +390,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a transition going in a place
      */
     @Test
-    void testGetDestination(){
+    void testGetDestination() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -397,16 +403,16 @@ public class UnitTests {
         Arc a = new Arc(0, t, p1);
         petrinet.addArc(a);
 
-        assertEquals(p1, petrinet.getArcs().getFirst().getDestination());
+        assertEquals(p1, petrinet.getArcs().get(0).getDestination());
     }
 
     /**
      * Assert if the equals methods for arcs is working
      */
     @Test
-    void testEquals(){
+    void testEquals() {
         int w = 0;
-        PetriNet p = new PetriNet(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        PetriNet p = new PetriNet(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Place s = new Place(0);
         p.addPlace(s);
         Transition d = new Transition(p);
@@ -421,7 +427,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testIsActive(){
+    void testIsActive() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -434,7 +440,7 @@ public class UnitTests {
         Arc a = new Arc(2, p1, t);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.getArcs().getFirst().isActive());
+        assertTrue(petrinet.getArcs().get(0).isActive());
     }
 
     /**
@@ -442,7 +448,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testConsume(){
+    void testConsume() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -455,9 +461,9 @@ public class UnitTests {
         Arc a = new Arc(2, p1, t);
         petrinet.addArc(a);
 
-        petrinet.getArcs().getFirst().consume();
+        petrinet.getArcs().get(0).consume();
 
-        assertEquals(1, petrinet.getPlaces().getFirst().getTokens());
+        assertEquals(1, petrinet.getPlaces().get(0).getTokens());
     }
 
     /*
@@ -468,7 +474,7 @@ public class UnitTests {
      * Assert that the constructor create lists with the required type
      */
     @Test
-    void testPlaceConstructor(){
+    void testPlaceConstructor() {
         int t = 0;
 
         Place p = new Place(t);
@@ -480,7 +486,7 @@ public class UnitTests {
      * Assert that we can get tokens to an existing place in a petrinet
      */
     @Test
-    void testGetTokens(){
+    void testGetTokens() {
         int t = 1;
 
         Place p = new Place(t);
@@ -493,7 +499,7 @@ public class UnitTests {
      * WE ASSUME THAT GETTOKENS WORKS
      */
     @Test
-    void testRemoveTokens(){
+    void testRemoveTokens() {
         int t = 1;
 
         Place p = new Place(t);
@@ -501,19 +507,22 @@ public class UnitTests {
 
         assertEquals(0, p.getTokens());
     }
+
     /**
      * Assert that we can't remove tokens from an existing place in a petrinet when the weight is higher than the number of tokens and thus raise an exception
      * WE ASSUME THAT GETTOKENS WORKS
      */
     @Test
-    void testRemoveTokensException(){
+    void testRemoveTokensException() {
         int t = 1;
 
         Place p = new Place(t);
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                ()-> {p.removeTokens(2);}
+                () -> {
+                    p.removeTokens(2);
+                }
         );
-        assertEquals("You can't remove this amount of tokens.",exception.getMessage());
+        assertEquals("You can't remove this amount of tokens.", exception.getMessage());
 
 
     }
@@ -524,7 +533,7 @@ public class UnitTests {
      * WE ASSUME THAT GETTOKENS WORKS
      */
     @Test
-    void testAddTokens(){
+    void testAddTokens() {
         int t = 0;
 
         Place p = new Place(t);
@@ -538,7 +547,7 @@ public class UnitTests {
      * WE ASSUME THAT GETTOKENS WORKS
      */
     @Test
-    void testSetTokens(){
+    void testSetTokens() {
         int t = 0;
 
         Place p = new Place(t);
@@ -555,7 +564,7 @@ public class UnitTests {
      * Assert if we can build a transition in a given petrinet
      */
     @Test
-    void testTransitionConstructor(){
+    void testTransitionConstructor() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -571,7 +580,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a transition going in a place
      */
     @Test
-    void testIsFirable(){
+    void testIsFirable() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -585,7 +594,7 @@ public class UnitTests {
         Arc a = new Arc(1, t, p1);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.getTransitions().getFirst().isFirable());
+        assertTrue(petrinet.getTransitions().get(0).isFirable());
     }
 
     /**
@@ -593,7 +602,7 @@ public class UnitTests {
      * This test is handled in Integration tests.
      */
     @Test
-    void testFire(){
+    void testFire() {
         assertTrue(true);
     }
 
@@ -606,7 +615,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testZeroArcIsActive(){
+    void testZeroArcIsActive() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -619,7 +628,7 @@ public class UnitTests {
         ZeroArc a = new ZeroArc(2, p1, t);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.getArcs().getFirst().isActive());
+        assertTrue(petrinet.getArcs().get(0).isActive());
     }
 
     /**
@@ -627,7 +636,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testZeroArcConsume(){
+    void testZeroArcConsume() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -640,16 +649,16 @@ public class UnitTests {
         ZeroArc a = new ZeroArc(2, p1, t);
         petrinet.addArc(a);
 
-        petrinet.getArcs().getFirst().consume();
+        petrinet.getArcs().get(0).consume();
 
-        assertEquals(0, petrinet.getPlaces().getFirst().getTokens());
+        assertEquals(0, petrinet.getPlaces().get(0).getTokens());
     }
 
     /**
      * Assert that we can't create a ZeroArc with a place as the source
      */
     @Test
-    void testCreateImpossibleZeroArc(){
+    void testCreateImpossibleZeroArc() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -661,9 +670,11 @@ public class UnitTests {
         petrinet.addTransition(t);
 
         ImpossibleArcException exception = assertThrows(ImpossibleArcException.class,
-                ()-> {ZeroArc a = new ZeroArc(2, t, p1);}
+                () -> {
+                    ZeroArc a = new ZeroArc(2, t, p1);
+                }
         );
-        assertEquals("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.",exception.getMessage());
+        assertEquals("It is impossible to create an ZeroArc with a transition as the source or a place as the destination.", exception.getMessage());
 
 
     }
@@ -677,7 +688,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testEmptyingArcIsActive(){
+    void testEmptyingArcIsActive() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -690,7 +701,7 @@ public class UnitTests {
         EmptyingArc a = new EmptyingArc(2, p1, t);
         petrinet.addArc(a);
 
-        assertTrue(petrinet.getArcs().getFirst().isActive());
+        assertTrue(petrinet.getArcs().get(0).isActive());
     }
 
     /**
@@ -698,7 +709,7 @@ public class UnitTests {
      * For the test, we create a simple petrinet with a place going in a transition
      */
     @Test
-    void testEmptyingArcConsume(){
+    void testEmptyingArcConsume() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -711,15 +722,16 @@ public class UnitTests {
         EmptyingArc a = new EmptyingArc(12, p1, t);
         petrinet.addArc(a);
 
-        petrinet.getArcs().getFirst().consume();
+        petrinet.getArcs().get(0).consume();
 
-        assertEquals(0, petrinet.getPlaces().getFirst().getTokens());
+        assertEquals(0, petrinet.getPlaces().get(0).getTokens());
     }
+
     /**
      * Assert that we can't create a ZeroArc with a place as the source
      */
     @Test
-    void testCreateImpossibleEmptyingArc(){
+    void testCreateImpossibleEmptyingArc() {
         List<Place> places = new ArrayList<>();
         List<Transition> transitions = new ArrayList<>();
         List<Arc> arcs = new ArrayList<>();
@@ -731,9 +743,11 @@ public class UnitTests {
         petrinet.addTransition(t);
 
         ImpossibleArcException exception = assertThrows(ImpossibleArcException.class,
-                ()-> {EmptyingArc a = new EmptyingArc(2, t, p1);}
+                () -> {
+                    EmptyingArc a = new EmptyingArc(2, t, p1);
+                }
         );
-        assertEquals("It is impossible to create an EmptyingArc with a transition as the source or a place as the destination.",exception.getMessage());
+        assertEquals("It is impossible to create an EmptyingArc with a transition as the source or a place as the destination.", exception.getMessage());
 
 
     }
